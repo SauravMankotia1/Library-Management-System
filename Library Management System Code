@@ -3,7 +3,7 @@
 #include <string.h>
 #define MAXBOOKS 100
 
-struct Book {
+struct Book { 
     int id;
     char title[50];
     char author[50];
