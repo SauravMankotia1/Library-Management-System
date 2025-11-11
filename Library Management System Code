@@ -1,0 +1,107 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAXBOOKS 100
+
+struct Book {
+    int id;
+    char title[50];
+    char author[50];
+    int available;
+};
+
+struct Book library[MAXBOOKS];
+int count = 0;
+
+void addBook() {
+    if(count == MAXBOOKS) {
+        printf("Library full.\n");
+        return;
+    }
+    printf("Enter Book ID: ");
+    scanf("%d", &library[count].id);
+    printf("Enter Title: ");
+    getchar();
+    fgets(library[count].title, 50, stdin);
+    library[count].title[strcspn(library[count].title, "\n")] = 0;
+    printf("Enter Author: ");
+    fgets(library[count].author, 50, stdin);
+    library[count].author[strcspn(library[count].author, "\n")] = 0;
+    library[count].available = 1;
+    count++;
+    printf("Book added successfully.\n");
+}
+
+void displayBooks() {
+    if(count == 0) {
+        printf("No books in library.\n");
+        return;
+    }
+    printf("ID	Title	Author	Status\n");
+    for(int i = 0; i < count; i++)
+        printf("%d	%s	%s	%s\n", library[i].id, library[i].title, library[i].author, library[i].available ? "Available" : "Issued");
+}
+
+void issueBook() {
+    int id, i, found = 0;
+    if(count == 0) {
+        printf("No books to issue.\n");
+        return;
+    }
+    printf("Enter Book ID to issue: ");
+    scanf("%d", &id);
+    for(i = 0; i < count; i++) {
+        if(library[i].id == id) {
+            found = 1;
+            if(library[i].available) {
+                library[i].available = 0;
+                printf("Book issued successfully.\n");
+            } else {
+                printf("Book already issued.\n");
+            }
+            break;
+        }
+    }
+    if(!found) printf("Book not found.\n");
+}
+
+void returnBook() {
+    int id, i, found = 0;
+    if(count == 0) {
+        printf("No books in library.\n");
+        return;
+    }
+    printf("Enter Book ID to return: ");
+    scanf("%d", &id);
+    for(i = 0; i < count; i++) {
+        if(library[i].id == id) {
+            found = 1;
+            if(!library[i].available) {
+                library[i].available = 1;
+                printf("Book returned successfully.\n");
+            } else {
+                printf("This book was not issued.\n");
+            }
+            break;
+        }
+    }
+    if(!found) printf("Book not found.\n");
+}
+
+int main() {
+    int choice;
+    while(1) {
+        printf("\nLibrary Management System\n");
+        printf("1. Add Book\n2. Display Books\n3. Issue Book\n4. Return Book\n5. Exit\nEnter Choice: ");
+        scanf("%d", &choice);
+        switch(choice) {
+            case 1: addBook(); break;
+            case 2: displayBooks(); break;
+            case 3: issueBook(); break;
+            case 4: returnBook(); break;
+            case 5: exit(0);
+            default: printf("Invalid choice.\n");
+        }
+    }
+    return 0;
+}
